@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+/* Theme switch: data-theme on <html>, set before paint by the script in layout.tsx */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Design tokens: Helper Signal ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f7faff;           /* cloud white */
+  --surface: #ffffff;
+  --surface-2: #eaf1fb;
+  --ink: #0e1a2b;          /* navy ink, 16.9:1 on bg */
+  --ink-2: #42526b;        /* 7.6:1 on bg */
+  --ink-3: #5b6b84;        /* 5.3:1 on bg, small meta text */
+  --line: #d3deec;
+  --cobalt: #1e4fd8;       /* links and focus, 6.4:1 on bg */
+  --cobalt-soft: #dfe8ff;
+  --orange: #f2611d;       /* Pip, decorative and large only */
+  --orange-ink: #b23f0a;   /* orange text, 5.6:1 on bg */
+  --mint: #0f9d74;         /* signal dots */
+  --mint-ink: #0a7558;     /* 5.4:1 on bg */
+  --shadow: 0 1px 2px rgb(14 26 43 / 0.06), 0 12px 32px -12px rgb(14 26 43 / 0.18);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1220;
+  --surface: #0f1a2d;
+  --surface-2: #15233a;
+  --ink: #eaf1fb;          /* 16:1 on bg */
+  --ink-2: #a9b8cd;        /* 9.4:1 */
+  --ink-3: #8d9cb3;        /* 6.6:1 */
+  --line: #23344f;
+  --cobalt: #86aaff;       /* 7.9:1 */
+  --cobalt-soft: #17264a;
+  --orange: #ff8a4c;
+  --orange-ink: #ff9a63;   /* 8:1 */
+  --mint: #3ddba8;
+  --mint-ink: #4fe0b2;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -16px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-orange: var(--orange);
+  --color-orange-ink: var(--orange-ink);
+  --color-mint: var(--mint);
+  --color-mint-ink: var(--mint-ink);
+  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  /* Type scale (1.25 ratio, fluid at the top end) */
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.4;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.25;
+  --text-h2: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-h2--line-height: 1.08;
+  --text-display: clamp(2.375rem, 1.7rem + 3vw, 4.375rem);
+  --text-display--line-height: 1.02;
+
+  --radius-card: 16px;
+  --shadow-card: var(--shadow);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+::selection { background: var(--cobalt); color: var(--bg); }
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.025em; }
+p { text-wrap: pretty; }
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+@layer components {
+a.text-link {
+  color: var(--cobalt);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in oklab, var(--cobalt) 40%, transparent);
+  transition: text-decoration-color 160ms ease;
+}
+a.text-link:hover { text-decoration-color: var(--cobalt); }
+}
+
+@layer components {
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9875rem;
+  white-space: nowrap;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, box-shadow 200ms var(--ease-out), color 160ms ease;
+  will-change: transform;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn-secondary:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+  .btn:active { transform: scale(0.97); }
+}
+
+}
+
+/* ---------- Hero agent map ---------- */
+.signal-line {
+  stroke: color-mix(in oklab, var(--ink-3) 45%, transparent);
+  stroke-width: 1.5;
+  fill: none;
+}
+.signal-pulse {
+  stroke: var(--cobalt);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 22 400;
+  animation: signal 2.8s linear infinite;
+}
+@keyframes signal {
+  from { stroke-dashoffset: 422; }
+  to { stroke-dashoffset: 0; }
+}
+
+.pip-float { animation: pip-float 4.2s var(--ease-in-out) infinite alternate; }
+@keyframes pip-float {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(6px); }
+}
+.pip-beacon { animation: beacon 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes beacon {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.pip-blink { animation: blink 5s infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-pulse, .pip-float, .pip-beacon, .pip-blink { animation: none; }
+  .signal-pulse { opacity: 0; }
+  .btn, .btn:hover, .btn:active { transform: none; }
+}
+
+/* ---------- Entrances (CSS, so they start at first paint) ---------- */
+.hero-enter {
+  animation: rise 760ms var(--ease-out) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.map-enter {
+  animation: pop 620ms var(--ease-out) both;
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: none; }
+}
+
+.map-node {
+  border-color: var(--line);
+  transition: scale 200ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.map-node[data-on="true"] {
+  border-color: var(--cobalt);
+  background: var(--cobalt-soft);
+}
+.map-node[aria-pressed="true"].bg-ink { outline: 3px solid var(--orange); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .map-node:hover { scale: 1.05; }
+}
+.map-node:active { scale: 0.97; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter, .map-enter { animation: fade 300ms ease both; }
+  .map-node:hover, .map-node:active { scale: 1; }
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+@layer components {
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+}
